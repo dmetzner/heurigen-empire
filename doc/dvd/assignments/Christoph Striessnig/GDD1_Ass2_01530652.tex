@@ -1,0 +1,133 @@
+\documentclass[a4paper]{article}
+
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+
+%% Sets page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\providecommand{\keywords}[1]{\textbf{\textit{Tags:}} #1}
+\providecommand{\talkurl}[1]{\textbf{\textit{Url:}} #1}
+\providecommand{\track}[1]{\textbf{\textit{Track:}} #1}
+\providecommand{\speaker}[1]{\textbf{\textit{Speaker:}} #1}
+
+
+
+\title{Matchmaking Innovation \& Best Practices with Unity by Caleb Atwood}
+\author{Author: Christoph Striessnig}
+
+\begin{document}
+\maketitle
+
+\begin{keywords} Matchmaking, Unity, Open Match \end{keywords}
+
+\begin{track} GDC 2019 - Business \& Marketing \end{track}
+
+\begin{talkurl}  \url{https://www.gdcvault.com/play/1026153/Matchmaking-Innovation-Best-Practices-with} \end{talkurl}
+
+\begin{speaker}Caleb Atwood \& Brandi House - Unity Technologies; Micah Baker \& Joseph Holley - Google Cloud \end{speaker}
+
+
+\begin{abstract}
+Creating a multiplayer game? You're going to need matchmaking! Google Cloud and Unity have been leading a new open source matchmaking project that's extensible and scalable to millions of players. In this session, learn how Open Match works and how to innovate using standard matchmaking techniques, patterns and best practices. Then, learn how Open Match is even more approachable and useful when combined with Unity's game server hosting technology. 
+
+\end{abstract}
+
+\section{Summary of Talk}
+
+The topic of the talk is matchmaking in online multiplayer games.
+In the matchmaking process, a game server will try to put different players together.
+Depending on the type of game, these players should have something in common (e.g., skill level or social connections).
+The implementation of matchmaking is still a hard task for game developers.
+Therefore Unity and Google are collaborating in an open-source project called Open Match~\cite{openmatch} to provide developers with an easy to use framework to handle big player bases.
+
+The first part of the talk is about the problem spaces different types of multiplayer games bring with them.
+In the second part, the basic capabilities of Open Match are explained, and the Match Functions feature for developers to customize their matchmaking is shown.
+
+\subsection{Connected Games and Matchmaking}
+In general, we can split online or connected games into four categories, Dynamic Single Player, Turn-based Multiplayer, Real-Time Multiplayer, and Persistent Game Spaces.
+
+\textbf{Dynamic Single Player} are single player games enhanced by cloud technology, for example, to have a competition or cooperation feature in mobile games (e.g., Angry Birds 2)
+
+\textbf{Turn-based Multiplayer} could be traditional games like chess or Go as well as card games like Hearthstone played online against another player.
+Here the challenge is to manage the game state on a turn base.
+
+\textbf{Real-Time Multiplayer} are games like Titanfall.
+These games need very fine-grained state management working on a real-time basis over the network.
+
+\textbf{Persistent Game Spaces} are games with a persistent but dynamic and ever-changing online worlds like MMORPGs.
+
+These categories are considered the four different problem spaces of connected games.
+The difficulty of implementing these games increases in the listed order.
+Depending on the type of game, achieving the latency, security, and scale goals, one needs a dedicated gaming topology tech stack.
+The difficulty of matchmaking depends on the given problem space.
+A more connected multiplayer world will need an appropriate matchmaking framework.
+
+The general goal of matchmaking is to take players, form good groups, and then connect them to the same game server.
+This raises the question what "good" means.
+Depending on the game it can have different meanings.
+Games based on social interactions could use social graph distances as a metric for measurement, and competitive games would focus on skill levels.
+
+\subsection{Open Match}
+
+Open Match is an open-source project providing a framework to remove the technical difficulties of running a matchmaking service for games.
+One feature of Open Match is Match Functions, which provides options to create specific and custom matchmaking within the framework.
+
+\subsubsection{Match Functions}
+The Match Functions is a highly customizable component of Open Match.
+When a player requests a game, the first step is the Matchmaking Frontdoor.
+This will check the player's request against the backend and fetch the necessary data from there because this should not rely on data provided by the game client.
+This data could be something like the player's skill level, which will be used for matchmaking.
+
+The matchmaking is done through atomic, customizable functions.
+Each of these functions can look at a small slice of the players' data and specifically focus on certain data points, such as
+\textbf{Location} (or latency): Bringing together players who live close to each other to keep the latency low.
+\textbf{Queue time}: Giving players who have been in the queue for a long time a higher chance to find a match.
+\textbf{Win Streak}: Matching players with high win streaks against each other could create an interesting competition.
+The result of these functions are proposals for good matches.
+These proposals could have collisions, i.e., players appearing in multiple different groups.
+Open Match has the ability to resolve collisions in these matches.
+
+  Open Match as a service brings dedicated game server development and scaling into the Unity ecosystem.
+
+
+\section{Overview and Relevance}
+
+Matchmaking is a core part of online multiplayer games.
+Providing a fast and semantically correct matching algorithm is key to achieve high user satisfaction in multiplayer games.
+With an ever increasing volume of users (especially in the mobile market) and increasing capabilities of hardware and software, matchmaking should become a feasible task in enterprise development teams as well as for indie game developers.
+
+One of the first techniques for matchmaking was the Elo~\cite{elo1978rating} rating system by Arpad Elo.
+It was developed to rank the relative skill levels of players in zero-sum games such as chess.
+A derivation of the system is/was used in games like Overwatch and Counter-Strike: Global Offensive.
+Further rating systems like Glicko~\cite{glickman1995glicko} and TrueSkill~\cite{herbrich2007trueskill} have been published as improved versions of Elo.
+Glicko and the improved version Glicko-2 are used in games like Team Fortress 2, Dota Underlords, or Guild Wars 2.
+Other uses for matchmaking include player-versus-level matchmaking~\cite{DBLP:conf/fdg/SarkarC19}.
+And rules for designing an optimal 2v2 online matchmaking algorithm have been proposed in~\cite{DBLP:journals/corr/abs-1911-11852}.
+
+The market for mobile games is growing drastically.
+This creates a demand for low latency and high accuracy achieving matchmaking algorithms.
+Wardaszko~\textit{et al.} show an analysis of the optimization potential for matchmaking in mobile esports~\cite{DBLP:conf/hicss/WardaszkoCCD19}.
+
+Analysing the social structures of online communities and how players group together can help to enhance matchmaking algorithms.
+This does not only concern the players in-game behaviour and statistics, but their usage of social communities and player-grouping systems as well.
+Wallner~\textit{et al.} analyse the online platform \url{the100.io} - a social matchmaking website for the game \textit{Destiny} - and contribute to the understanding of the potentially impact these systems have and how that could be leveraged by matchmaking algorithms~\cite{WallnerSSCPSD19}.
+
+\subsection{Conclusion}
+
+The increase of multiplayer capabilities has increased the demand of sophisticated software approaches for different problems in online gaming.
+In particular, the capabilities of matchmaking algorithms have to improve to match the growing online game communities by providing fair and fast player matching.
+The Open Match project tries to solve this issue while making it easily accessible to game developers around the world.
+
+\renewcommand{\refname}{\section{References and Further Sources}}
+\bibliographystyle{unsrt}
+\bibliography{ref}
+\end{document}

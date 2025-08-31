@@ -1,0 +1,157 @@
+\documentclass[a4paper]{article}
+
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+
+%% Sets page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\providecommand{\keywords}[1]{\textbf{\textit{Tags:}} #1}
+\providecommand{\talkurl}[1]{\textbf{\textit{Url:}} #1}
+\providecommand{\track}[1]{\textbf{\textit{Track:}} #1}
+\providecommand{\speaker}[1]{\textbf{\textit{Speaker:}} #1}
+
+\title{Making Use of New Vulkan Features by Tiemo Jung, Dr. Matthäus Chajdas and Lewis Gordon}
+\author{Author: Martin Pobaschnig}
+
+\begin{document}
+\maketitle
+
+\begin{keywords} Vulkan, Vulkan features, Vulkan extensions, HLSL, shader, depth stencil resolve \end{keywords}
+
+\begin{track} GDC 2019 - Programming \end{track}
+
+\begin{talkurl} \url{https://www.gdcvault.com/play/1026127/Making-Use-of-New-Vulkan} \end{talkurl}
+
+\begin{speaker} Tiemo Jung, Gaijin Entertainment, Dr. Matthäus Chajdas, AMD, Lewis Gordon, Samsung Electronics \end{speaker}
+
+\begin{abstract}
+This talk is about Vulkan and its extensions and is structured into three sessions. In the first session Tiemo Jung recaps their compiler stack evolution of Vulkan and problems they faced during that. In the second session, Dr. Matthäus Chajdas talks about some of the newest Vulkan extensions that were directly proposed by the community. In the third session, Lewis Gordon talks about the depth stencil resolve extension they proposed to be included into Vulkan to increase performance of mobile applications.
+\end{abstract}
+
+\section{Summary of Talk}
+% Your summary of the talk goes here! (in your own words!) 
+% Describe the main points / lessons learned of the talk, the relevance for game development. 
+
+\subsection{Session I: Gaijin's HLSL to Spir-V Compiler Stack Evolution by Tiemo Jung}
+
+They have a HLSL2GLSL compiler wich they tried to adapt to Vulkan but it required quite some hacks and workarounds. After some time they stopped working on it and tried the HLSLcc compiler. This also needed some hacks and workarounds, but it was working. After that they tried DXC as replacement for FXC targeting DX12 which they are trying to move over to. It is open source and has modern shader features and ray tracing.
+\\
+\\
+A big problem for them was that they needed an atomic counter within a storage buffer. They overcame this by their own solution by embedding it at the top of the storage buffer. They also experimented to put all counter into a single buffer, but they were still trying if this works out.
+\\
+\\
+They also experimented with pipeline layout. First they tried to use a fixed layout for everything, but quickly run into hardware limits (too many variations). They then came up with a compacted layout (per stage).
+\\
+\\
+They also developed their own SPIR-V tools such as decoder and module builder. They did this because most available options where only for specific use cases but not with extensible in mind. They wanted a safe, fast and easy decoder and a full suite to load, modify and store SPIR-V in their compiler chain.
+
+\subsection{Session II: Making Use of New Vulkan Features by Dr. Matthäus G. Chajdas}
+
+The Vulkan working group implements lots of features and extensions based on community feedback.The Vulkan working group implements lots of features and extensions based on community feedback. Some extensions they implemented are:
+\\
+\\
+\textbf{VK\_EXT\_scalar\_layout}\\
+This is useful when compiling HLSL with DXC to Vulkan, as Vulkan now has HLSL (and C) compatible layout. Which means, having a "vec3 x" followed by a "float y", this now corresponds to a "sizeof(vec4)".
+\\
+\\
+\textbf{VK\_EXT\_memory\_budget}\\
+This new extensions provides a way to find how much memory your application has available to use and how much the application currently uses.
+\\
+\\
+\textbf{VK\_EXT\_memory\_priority}\\
+With this Vulkan extension it is possible to assign a priority per VkMemory at creation time. If memory gets close to be full, first, the not so important data will get evicted, leaving the memory with highest priority in place.
+\\
+\\
+\textbf{VK\_KHR\_8bit\_storage}\\
+Lots of game developers only need 8 bit data (e.g. masks, material attributes). This helps to lower the memory footprint of applications as the previously lowest storage was 16 bit.
+\\
+\\
+\textbf{VK\_KHR\_inline\_uniform\_block}\\
+Uniform buffers are not always equal and in practice, people often have a descriptor set that point to a uniform buffer with only one value. This extension now puts the uniform buffer data directly into the descriptor set which increases performance since the pointer does not have to be dereferenced.
+\\
+\\
+\textbf{VK\_KHR\_memory\_model}\\
+Vulkan now has a memory model so developer know about the underlying execution environment. Before, it was not known how the memory behaves, when e.g. synchronizing or when an atomic happens. This also helps in optimizing as the developer can strictly specify when to use e.g. an atomic.
+\\
+\\
+\textbf{Vulkan Memory Allocator (VMA)}\\
+This is a single file library header designed to simplify memory allocation using Vulkan. It is cross-platform and used in many community projects. Highlights are among others defragmentation on both CPU and GPU, new spares binding support and new linear and buddy allocators.
+
+\subsection{Session III: Depth Stencil Resolve by Lewis Gordon}
+
+A game developer request was to add a depth stencil resolve extension. This was implemented as VK\_KHR\_depth\_stencil\_resolve. On mobile platforms this saves bandwidth on tile-based GPUs. Resolving depth stencil was already possible but much more complicated with worse performance. This extension also needed another extension to be possible.
+
+\section{Overview and Relevance}
+% Research on the topic of the talk; overall overview and the relevance of the technologies/techniques; give a short # overview on the state of the art of the topic, reference further readings and current developments.
+% Provide a list of further readings, links (websites, papers, talks, articles,...) in the bibliography  
+Vulkan is a low-overhead, cross-platform graphics and compute API. In comparison to OpenGL, it addresses the issues of balanced usage of CPU and GPU, better parallel tasking and lower CPU usage by distributing work among multiple CPU cores. The latest major Vulkan specification is version 1.1 from March $7^{th}$~2018~\cite{khronos19-0}.
+Other next generation GPU APIs such as DirectX 12 (Microsoft Windows 10) or Metal (Apple) are only available on their platforms. Vulkan enables a cross-platform API that is available for platforms such as Windows 7, 8, 10, MacOS, Linux, and Android. Leading game companies such as Blizzard Entertainment, Valve and EA are among the over 140 hardware and software companies to improve Vulkan continuously~\cite{nvidia19}\cite{khronos19-1}.
+\\
+\\
+The developer of Vulkan and its tools are very open to suggestions by the community. The Github group has many repositories such as the Vulkan Docs, Vulkan Tools and SPIR-V Tools which are open for suggestions~\cite{Github-Khronos-Group}.
+\\
+\\
+This year, the Vulkan Safety Critical Working Group was created to enable safety critical industries (such as self-driving cars) take advantage of Vulkan and its features. The goal is to be compatible with industry standards for safety critical software~\cite{khronos19-1}. Also, Google Stadia uses Vulkan for their cloud gaming~\cite{Google-Stadia}.
+\\
+\\
+Further information can be found in References and Further Sources in the next chapter.
+
+\renewcommand{\refname}{\section{References and Further Sources}}
+\begin{thebibliography}{1}
+\bibitem{khronos19-0}
+    Khronos Group,
+    Vulkan,
+    \url{https://www.khronos.org/vulkan/},
+    retrieved on December 10\textsuperscript{th}~2019
+
+\bibitem{nvidia19}
+    Nvidia,
+    Vulkan Developer Day Presentation,
+    \url{https://developer.nvidia.com/sites/default/files/akamai/gameworks/VulkanDevDaypdaniel.pdf},
+    retrieved on December 10\textsuperscript{th}~2019
+
+\bibitem{khronos19-1}
+    Khronos Group,
+    Safety Critical Working Group,
+    \url{https://www.khronos.org/news/press/khronos-group-begins-work-on-a-new-standards-initiative-to-bring-vulkan-gpu-acceleration-to-safety-critical-industries},
+    retrieved on December 11\textsuperscript{th}~2019
+    
+\bibitem{Github-Khronos-Group}
+    Khronos Group, Github repository,
+    \url{https://github.com/KhronosGroup},
+    retrieved on December 11\textsuperscript{th}~2019 
+
+\bibitem{Google-Stadia}
+    Google, Stadia,
+    \url{https://stadia.dev/about/},
+    retrieved on December 11\textsuperscript{th}~2019
+
+\bibitem{nvidia-19-2}
+    Nvidia,
+    Vulkan for developer,
+    \url{https://developer.nvidia.com/Vulkan},
+    retrieved on December 13\textsuperscript{th}~2019
+
+\bibitem{SPIR-V}
+    Khronos Group, SPIR-V Overview,
+    \url{https://www.khronos.org/spir/},
+    retrieved on December 13\textsuperscript{th}~2019
+
+\bibitem{GPUOpen}
+    AMD,
+    Vulkan for developers,
+    \url{https://gpuopen.com/gaming-product/vulkan/},
+    retrieved on December 13\textsuperscript{th}~2019
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,127 @@
+\documentclass[a4paper]{article}
+
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+%% Sets page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\providecommand{\keywords}[1]{\textbf{\textit{Tags:}} #1}
+\providecommand{\talkurl}[1]{\textbf{\textit{Url:}} #1}
+\providecommand{\track}[1]{\textbf{\textit{Track:}} #1}
+\providecommand{\speaker}[1]{\textbf{\textit{Speaker:}} #1}
+
+
+
+\title{'Devil May Cry 5': Creating a Standout Action Game by Hideaki Itsuno, Michiteru Okabe, Matt Walker}
+\author{Author: Dominik Lampel}
+
+\begin{document}
+\maketitle
+
+\begin{keywords} tags, describing, the, content \end{keywords}
+
+\begin{track} GDC 2019 - Design \end{track}
+
+\begin{talkurl}  \url{https://www.gdcvault.com/play/1025764/-Devil-May-Cry-5} \end{talkurl}
+
+\begin{speaker}Hideaki Itsuno, Michiteru Okabe, Matt Walker; Capcom \end{speaker}
+
+
+\begin{abstract}
+In this talk the game designer of Devil May Cry 5 (short DMC5) was talking about his teams approach on how to make an action game starting from the emotions of the player. So reverse engineering a game starting from the emotion a player should feel and implementing the features in such a way that these emotions get conveyed in the best way possible. He then also talks over several themes that got used in DMC5 and about how they changed up some features in the game to make it better for users. This includes changing feedback for actions from a binary-feedback to a more fine grained approach.
+\end{abstract}
+
+\section{Summary of Talk}
+
+\subsection{Emotions}
+For this first point by Itsuno is the approach of his team for DMC5. The approach they choose to work with is that they want to start with emotions they felt before and try to reverse engineer from those.
+One shouldn’t mix up “means” and “objectives”:
+As an example
+\begin{itemize}
+    \item Objective 	-> Invoking emotion A in user
+    \item Means -> What must be done to invoke emotion A
+\end{itemize}
+There can be one objective but with several means on how to achieve it.
+Don’t forget about objective while trying to follow means, else it could lead into wrong direction.
+Try to come up with both at the same time and by doing that one can implement them in a way that should succeed. 
+Try prioritizing all means that you found such that you can decide what’s the best approach.
+Objective = Emotion of User never forget this while developing.\\
+
+Fill up your library of emotions.
+Try to have as many emotions that you can drop as possible. Experience everything you can!
+For this, a game designer should go out there and gather as many experiences and feelings as they can. Some examples he brought up are:
+\begin{itemize}
+    \item Live events			-> watching sports, going to concerts
+    \item Traditions			-> musicals, opera
+    \item  The latest trends 		-> tourism
+    \item  venturing into the unknown 	-> skydiving, what ever
+\end{itemize}
+Before you go and do something he says that you should try to expect what it will feel like. Try reflecting on what you expected and what you actually felt, this is one of the key points. The difference between what you expected and what you truly felt is than what you can use to create emotions out of that. If something is more fun that you expected this is important so you weren’t able to envision how fun this feature could or would be.
+So the more feelings you gather the better you can implement or create features to invoke certain feelings.
+Some feeling he mentioned that he wanted to recreate:
+\begin{itemize}
+    \item Finishing a triathlon
+    \item Having an expensive full course dinner
+    \item Certain TV and movie scenes (for example he told some movie scenes when he was a kid that moved him) 
+\end{itemize}
+Now everything surrounding this moment must be analyzed. \\
+What were you feeling? What was the environment? What where your thoughts…\\
+What you can now do is, try to replicate this moment with all the elements mentioned and take one away and try what you feel. How does it feel without one of those elements? Is it more or less emotion that gets invoked? This is kind of an scientific approach to the whole emotion topic. Now that we know what every of those elements bring to the table we can identify the logic of certain emotions and apply them to our own games.
+However, one should remember that some of the elements we talked about caused the emotion and some just amplified the emotion. You want to distinguish those two elements.
+
+
+\subsection{Devil May Cry 5 Themes}
+Overall here the talk begins to spoiler the game quit heavily so I will keep it rather vague but I will still sketch the main driving points that the characters in the game had.
+First of all every character in the game had some setbacks, those where used to try to give the player an emotion after the characters are able to get over some of the obstacles ahead. This can be traced back to some tv series that Itsuno watched, where his euphoria was biggest when the hero made a comeback after an defeat to an enemy. Also important here is what each scene should accomplish, if this is defined it’s easier to check if it does what you intended it to do.
+
+\subsection{Action Game principles}
+\subsubsection{Enemy behaviour}
+An enemy behavior should be predictable to a certain extend. So an enemy with big fists and short legs should probably have heavy hitting melee attack with his fists but should not kick a lot with his feet. So the appearance of an enemy should give already hints to what an enemy can do. Important is that you give hints but not too much, the player should still feel that he figured out how to beat the enemy and get his satisfaction.
+\subsubsection{Movement training}
+It should be direct, responsive, tactile control. With proper tutorials and good level design a player should be able to improve. Important for this is a practicing judgment. This means success should be not binary so a player can already see that he is doing better to a certain degree if he uses this technique instead of another. 
+Example with the move “Max-Act”:
+\begin{itemize}
+    \item If you get the timing correct this move loads your weapon completely
+    \item If you have slight mismatch in your timing you only load your weapon to a certain degree
+    \item if you fail completely with the timing you get at least a tiny little bit of energy for your weapon.
+\end{itemize} 
+Compared to Devil May Cry 4 you only had a single frame to get energy with this attack, so people stopped doing this because the benefit wasn’t seen by the players.
+In DMC5 they added several stages of success so that the player has more incent to try using this move.
+\subsubsection{How to not make players quit}
+A new continue system was implemented in DMC5 and they tried to balance that the game is close in terms of win/lose.
+Try to give them break points where they get interested in the story for example so they want to continue and get to know what’s going on.
+Graphics can also be such an incentive for a player to keep playing and trying.
+
+
+\underline{Continue system:}
+Several options are given, you can use yellow options (like continues in other games) to retry and also red orbs (in game currency). Here they also tried the non-binary approach with the amount of energy you get back when spend this much amount of orbs, so you can choose how much you want to spend.
+“I bet on myself that with this much live I can beat this boss” so the blame themselves if it didn’t work out and not the game.
+We do feel like that balancing the game should be around them being unhappy with their skill level and not with the game being unfair or unbalanced.
+
+\section{Overview and Relevance}
+
+\subsection{Emotions}
+I found several sources that discuss this approach of reverse engineering starting from an emotion and constructing the means out of the emotion. It's seems this is a good approach for certain game genres. This is elaborated in \cite{bura08} where the author is contrasting about different approaches for this topic.
+\subsection{Action game principles}
+Enemy design is important, this is already stressed in the talk of Itsuno but also in several other talks or publications such as \cite{Nutt16} \cite{Bycer14}
+
+\renewcommand{\refname}{\section{References and Further Sources}}
+\begin{thebibliography}{1}
+
+\bibitem{bura08}Stéphane Bura, \hyperlink{http://www.stephanebura.com/emotion/}{Emotion Engineering in Videogames}
+
+\bibitem{Nutt16} Christian Nutt, \hyperlink{https://www.gamasutra.com/view/news/268401/Platinum_Games_guide_to_action_game_design.php}{Platinum Games' guide to action game design}
+
+\bibitem{Bycer14}  Josh Bycer, \hyperlink{http://game-wisdom.com/series/three-components-of-great-action-game-design-enemy}{Three Components of Great Action Game Design: Enemy}
+
+\end{thebibliography}
+
+\end{document}

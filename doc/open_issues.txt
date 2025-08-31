@@ -1,0 +1,30 @@
+#Number-Type-Description-Severity-Tip
+#1-2-arrows in outfit selection quite hard to see-2-choose color depending on background color (e.g., white)
+#2-2-Outfit Select label directly on the part that is changed (head)-2-put it a bit further above
+#3-1-Outfit changes length of legs-3-only adjust pants
+#4-2-Gallery has no direct information for its use on first use (without any game played)-3-give some information about this page
+#5-2-Keybindings: what does Keyboard 1, Keyboard 2 and Keyboard 3 mean? Numbers? actual keyboard?-1-use common language of common things -> e.g., Key/Button "1", Key/Button "2", ...
+#6-2-what is the difference of Gallery in start menu and Gallery in "New Game"? no clear sign of difference-2-put description in it which gives clear sign of its use
+#7-2-huge button in credits-1-make it smaller
+#8-2-who is everyone? name people who contributed to the game (everyone? -> open source? can everyone contribute?) what about Puntigamer? this logo is a trademark by Brauerei Puntigam (what is their stance with using this in games? commercial/non-commercial?)-1-give clear list of contributors and permissions (art)
+#9-2-have a clear UX design (back always at same location), so people can get used to its position-2-always put e.g. "Back" on top left position.
+#10-2-align buttons in New Game so they don't feel out of place-3-align vertically/horizontically
+#11-2-camera movement feels very "bouncy", e.g., jumping makes the camere behave like a "wave"-1-don't adjust the camera lower than the character can possible be (which negates the effect of bouncing vertically)
+#12-2-difficult to distinguish between foreground and background (e.g., at the start the first balcony)-1-clearly differentiate between foreground and background e.g. by color or brightness
+#13-2-camera is too high at jump puzzles (e.g. jumping from container to container), this makes it hard to time multiple jumps (especially with bouncing)-1-either lower the camera at special positions or zoom out
+#14-2-what is the use of Doener/Puntigamer/Frankfurter? no clear indication-1-give a clear sign what each of this items does
+#15-1-when reaching a photograph click back to map results in coming back to game menu-1-clearly indicate what is meant by "go back to map"
+#16-1-ingame not possible to get to settings to adjust something (e.g. lower music, adjust screen size, ...)-1-add a menu where this is possible to adjust
+#17-1-Sometimes it is no longer possible to proceed (e.g. shifting all containers to the right)-1-adjust layout of map that it is always possible to get on or introduce checkpoints
+#18-1-if one wants to restart, the only way is to reload the page (which probably clears all photos in the gallery)-1-add button to reload (e.g. in menu)
+#19-1-no way to save photos or current state of the game (what is the purpose of gallery if it is not possible to save/load later on?)-1-add some way to save the state of the game (e.g. photos, gallery)
+#20-2-position of pictures in gallery changes after taking the photo-2-position of empty photos should stay the same, just with a picture in it
+#21-2-text below photo in gallery is not possible to read-1-increase size of text or change layout
+#22-1-what is the meaning of the text below picture? 2:50 minutes to reach the photo? actually is always the same-2-give clear indication what this means, maybe by adding a counter/timer ingame
+#23-1-no timer/indicator how long one needs to reach photograph-1-create a timer or indicator which gives the player feedback where they are
+#24-1-no clear indication what to do in the game-1-give a tutorial or during the game show some hints
+#25-2-when being in full-screen, buttons don't scale (e.g., in gallery they are in the body), too small-1-scale them properly
+#26-1-some sprites are shining through-1-might be a sorting layer problem
+#27-1-no description of the goal-3-maybe describe that the photos are the goal
+#28-1-it is unclear what the second character does-3-explain it
+#29-1-if falling over a container, the game character jumps far away-2-check for correct physics

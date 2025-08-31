@@ -1,0 +1,382 @@
+\documentclass[a4paper]{scrreprt}
+
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+
+% Custom packages
+% \usepackage{parskip}
+
+%% Sets page size and margins
+\usepackage[a4paper,top=3cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\usepackage[official]{eurosym}
+\usepackage{float}
+
+\title{Heurigen Empire}
+\subtitle{Like Pizza Connection but with an Austrian Buschenschank}
+\author{Dominik Lampel (01530100) \\ Daniel Metzner (01431156) \\ Martin Pobaschnig (01430586) \\ Christoph Striessnig (01530652)}
+\titlehead{\centering\includegraphics[width=8cm]{img/gddLogo.png}}
+
+\begin{document}
+\maketitle
+
+\null\vfill
+\noindent
+Game Design Document Template\\ 
+Version v1.1, Nov 2016\\
+Version v1.2, Dec 2017\\
+Copyright 2017 - Johanna Pirker \#tugamedev\\
+\newpage
+
+\begin{abstract}
+We want to make a buschenschank simulator. The basic concept of the game is that you should be able to create your own meals and try to sell them to random appearing customers. Furthermore the managing of needed resources for a buschenschank is another goal that you should focus on.
+\end{abstract}
+
+\tableofcontents
+
+% ______________________
+% chapter Overview
+% ______________________
+\chapter{Overview}
+% Main features and aspects of your game on a first page, describing story elements. -> "selling page", publisher should be able to decide after reading this single page whether to buy in or not 
+In our game we want to give the player the possibility to be the manager of a buschenschank, a typical styrian restaurant. The player will be able to assign his workers to several tasks, including the cooking of the dishes, serving of drinks and foods etc. Furthermore the player will have the ability to create his own dishes which he can then serve to his customers.
+
+\section{Main Concept}
+The main concept is based on a simulation or tycoon like game. In our version you are responsible to keep your buschenschank from going out of business by clever management of your resources.
+
+\section{Unique Selling Point}
+% describe you unique selling point in one paragraph
+\begin{itemize}
+    \item The most important concept is the possibility to create your own dishes in the game. You can buy several ingredients for your dishes and can than place them how ever you like and try selling them to your customers. 
+    \item The possibility to change the layout of your buschenschank is another key feature of our game
+\end{itemize}
+
+% ______________________
+% chapter References
+% ______________________
+
+\chapter{References} 
+% research on similar games, what are the core features, how does your game differ?
+
+\section{Tavern Tycoon - Dragon's Hangover by Terapoly}
+% https://www.youtube.com/watch?v=4DIGLqNznn4&list=PLh5FyDqqCZt_id0v7zPnIFlmlE8Pq0IFk
+This game has the same core concept as Heurigen Empire -- creating a tavern and serving food to guests. In Tavern Tycoon - Dragon's Hangover you are also able to create restrooms and have different employees (such as bartender or maiden). Our game shares the same core concept (having a tavern, serving guests). However, in our game we also focus in creation of food and the financial aspect of having a tavern.
+
+\section{Pizza Connection by Assemble Entertainment}
+% https://www.youtube.com/watch?v=EyUPjJ_wcAI
+In pizza connection we have some similarities in terms of core concepts where you can rent a pizza restaurant and you can design your own pizzas to satisfy specific types of customers. In this game the correct managing and strategy in terms of which customers you want to work for is crucial if you want to succeed.
+
+\section{Tavernier by From the Bard}
+% https://store.steampowered.com/app/517370/Tavernier
+This game resembles two interesting concepts: tavern-management and choice-driven RPG. However, it does not have any building mechanics that we try to implement. The story telling is an interesting part of the game, as choices do influence the outcome of the game.
+% ______________________
+% chapter Specification and Market Analysis 
+% ______________________
+
+\chapter{Specification}
+% description of target group, platform, art style, who to attract of how to attract 
+
+\section{Player(s) / Target-group}
+% Who is the target group? 
+Players who are appealed by the challenge of creating and managing their own empire. This includes the strategic use of resources and workers and the correct menu strategy for your own buschenschank.
+
+
+\section{Genre}
+Tycoon Game/Simulation Game
+
+
+\section{Art Style}
+The art style we aim for will be a 3D - Classic/Semi realistic graphic with an isometric perspective. We will also use 2D sprites for the creation of dishes.
+
+%\begin{figure}
+%\centering
+%\includegraphics[width=0.3\textwidth]{img/belegt.png}
+%\includegraphics[width=0.3\textwidth]{img/brot_leer.png}\\
+%\includegraphics[width=0.3\textwidth]{img/realLife.png}
+%\includegraphics[width=0.3\textwidth]{img/editor.png}
+%\caption{\label{fig:art} Art example for the Brototype and the build editor}
+%\end{figure}
+
+\section{Forms of Engagement}
+Thinking of Hunicke's 8 kinds of "fun" - what would you like to focus on?\\
+%1. Sensation - Game as sense-pleasure\\
+\textbf{2. Fantasy - Game as make-believe}\\
+%3. Narrative - Game as drama\\
+\textbf{4. Challenge - Game as obstacle course}\\
+%5. Fellowship -  Game as social framework\\
+%6. Discovery - Game as uncharted territory\\
+\textbf{7. Expression - Game as self-discovery}\
+% 8. Submission - Game as pastime\\
+
+
+% ______________________
+% chapter Game Details
+% ______________________
+
+\chapter{Gameplay and Game Setting}
+% be specific about the core game features 
+
+\section{Mood and Emotions}
+% what mood and emotions does the game create (can change e.g. for every level / section) 
+The emotions and moods we create in our game are hopefully curious how your restaurant will work and how your products sell.
+Furthermore we want to create the feeling of hope that you want to work the maximum time that you can achieve. 
+
+\section{Story}
+% the story of the game
+After 22 years successfully studying at the TU Graz, its time to move on in life and do something that really matters. Let's create and manage your own Buschenschank. 
+
+\section{World/Environment}
+% what is the settings of the game 
+% also, add here a map of your environment or a picture of your world if necessary
+Our game will be set in an earth like environment where you will see customers in your restaurant. 
+
+\section{Objects in the Game}
+% What objects will be in the game?
+You will have three types of characters in our game:
+\begin{itemize}
+    \item cooks
+    \item waiters
+    \item customers
+\end{itemize}
+Where the cooks and waiters are indirectly commanded by the player and the customers are randomly visiting your restaurant when ever it is opened.
+
+\section{Characters in the Game}
+% who are the characters in the game?
+The playable character is the manager of the buschenschank.
+
+\section{Main Objective}
+% what is the goal / main objective of the game?
+The main mode of the game is a sandbox like mode. There are no specific goals, however, if you have no money left, you lose. So in order to make money, you have to sell breads to your customers.
+
+\section{Core Mechanics}
+% very important section: what are the core mechanics? be specific
+The core game features will be the ability to build the restaurant in what ever shape you like. The second important feature is the Recipe Creator in which you will be able to produce your own breads which you can sell to the customers that come to your restaurants. You can also manage how many workers your restaurant will need with each worker having different properties. So managing of resources will be one of the key features to master to create a great Buschenschank.
+
+\section{Controls}
+% describe the controls of the game 
+% also, add here a controller diagram if necessary
+Our game will be mainly controlled with the mouse, movement with W A S D.
+
+% ______________________
+% chapter Front End
+% ______________________
+
+\chapter{Front End}
+% description of front end such as start screen, menu screens,..  
+
+\section{Start Screen}
+Our start screen will be very simple and straight forward.
+There will be a button to start the game, load a saved game and one to open the settings menu.
+Furthermore there will be a button to quit the game.
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=\textwidth]{design/img/start_screen.png}}
+\caption{\label{fig:art} Design example of the start screen}
+\end{figure}
+
+\section{Menus}
+Here are some design ideas of ingame menus and UI:
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=\textwidth]{design/img/ingame_ui.png}}
+\caption{\label{fig:art} Design example of the ingame UI}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=\textwidth]{design/img/ingame_ui_with_options.png}}
+\caption{\label{fig:art} Design example of the ingame UI with toggled options}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=\textwidth]{design/img/employee_management.png}}}
+\caption{\label{fig:art} Design example of the management of the employees}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=\textwidth]{design/img/build_editor.png}}
+\caption{\label{fig:art} Design example of the build editor}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\frame{\includegraphics[width=\textwidth]{design/img/game_over.png}}
+\caption{\label{fig:art} Design example of the game over screen}
+\end{figure}
+
+\section{End Screen}
+The end screen is a simple game over screen, where you can either go to the menu or exit to the desktop.
+
+% ______________________
+% chapter Game Details
+% ______________________
+
+\chapter{Technology}
+% what technologies is the game designed for, what is the target platform, what technologies are used for the development? 
+
+\section{Target Systems}
+% what platforms is the game designed for
+The game is designed to run on a Windows operating system.
+
+\section{Hardware}
+% what hardware is needed to play the game? any additional interface? recommended controllers? 
+A Windows PC or laptop is required. 
+For controls a mouse and a keyboard are the intended hardware.
+
+\section{Development Systems/Tools}
+We use Unity3D as game engine and Blender for the objects.\\
+Additionally some Photoshop/Gimp is used for the asset creation.\\
+To create/update the Design document we use Overleaf.\\
+For balancing the game we use a spreadsheet document.\\
+For the time management we use Toggl.
+
+
+% ______________________
+% chapter Game Details
+% ______________________
+
+
+\chapter{Topic and Inclusion }
+
+% describe here how you plan to address the main topic (main theme) and the 
+The given topics are "Graz \& Culture \& Science". 
+\section{Main Theme}
+To tackle these topics we decided that we want to make a game that is based on the styrian cuisine in this specific case a Buschenschank which is typical Styrian.
+\section{Inclusion}
+\subsection{Diversity}
+There are both male and female characters to hire as workers as well as customers that come into the Buschenschank.
+
+\subsection{Accessibility}
+We try to use colors that have enough contrast and fonts and menu items that are big enough. Also, most parts will be written in simple language.
+
+\subsection{Humanity}
+In terms of humanity we will let the player decide what a acceptable work space is and how the workers should engage with the customers.
+
+% ______________________
+% chapter Game Details
+% ______________________
+
+\chapter{Marketing and Publishing Strategy}
+
+% describe here your plan how to get attention for your game (e.g. send to youtubers, twitter strategy, events) 
+We would distribute the final release of the game to certain streamers. With this procedure we hope that the game will gain some publicity and many people will try it out.
+Also we aim to release the game without costs for the player, we don't want to work with big greedy AAA-publishers. We believe in free and open-source software.
+ 
+% ______________________
+% chapter Game Details
+% ______________________
+
+\chapter{Timeline and Cost Estimation}
+% planned schedule 
+The planned schedule of the project.
+\begin{table}[h]
+\centering
+\begin{tabular}{|p{3.5cm}|p{8cm}|p{2cm}|}
+\hline
+Milestone & Description & Date \\\hline
+Start & Official Start Date. & 2019-11-01\\
+Beta Feature Freeze & No major features. Only bug fixing, localization and balance updates. & 2019-12-06\\
+Brototype & First working prototype. & 2019-12-12\\
+Feature Freeze & Full feature freeze. No major changes. Only bug fixing, localization and balance updates.& 2020-02-14\\
+RC & Release of release candidate. & 2020-02-21\\
+Release & Release of feature-complete game. & 2020-02-28\\
+Bugfix & First update. Bug fixes and balance updates. & 2020-03-05\\
+Presentation & Presentation of the game. & 2020-03-06\\
+End of Project & Release of complete source code and documentation. & 2020-03-12\\
+\hline
+\end{tabular}
+\caption{\label{tab:schedule} Schedule.}
+\end{table}
+
+\section{Cost Estimation}
+The project duration is about 19 weeks and we estimate that everyone works five hours per week on average.
+$$ \text{man-hours} = 19~\text{weeks} * 5~\text{hours} * 4 = 380~\text{hours} $$
+We calculate with an \euro{80} hourly rate.
+$$ \text{labor-cost} = 380 * 80 = 30400~\text{\euro{}} $$
+We plan to use only free and open-source products and assets for this project and therefore generate no additional costs.\\
+\newline
+We needed about 330 hours to get to release candidate. This results in a cost of 26400 €.
+
+
+% ______________________
+% chapter Game Details
+% ______________________
+
+
+\chapter{Team and Credits}
+% most important - who are you, who takes what role? 
+
+\section{Team}
+Project Management: Dominik Lampel\\
+Programming: Dominik Lampel, Daniel Metzner, Martin Pobaschnig, Christoph Strießnig\\
+Art: Dominik Lampel, Daniel Metzner\\ 
+Design: Martin Pobaschnig, Christoph Strießnig\\ 
+Testing: Dominik Lampel, Daniel Metzner, Martin Pobaschnig, Christoph Strießnig\\
+
+%Additional Credits (e.g. sources of art, audio,.. ) 
+\section{Additional Credits}
+\subsection*{Icons}
+ultimatearm \url{https://www.flaticon.com/authors/ultimatearm}
+\\
+Chair: Smashicons \url{https://www.flaticon.com/authors/smashicons}
+\\
+Table: Freepik \url{https://www.flaticon.com/free-icon/table_264204?term=dining%20table&page=3&position=67}
+\\
+Oven: Darius Dan \url{https://www.flaticon.com/free-icon/oven_2218957?term=oven&page=1&position=11}
+\\
+Microwave: Freepik \url{https://www.flaticon.com/free-icon/microwave_2229166?term=oven&page=1&position=17}
+\\
+Rotate: Freepik \url{https://www.flaticon.com/free-icon/refresh-button_61444?term=rotate&page=1&position=1}
+\\
+Delete: Kiranshastry \url{https://www.flaticon.com/free-icon/delete_1214428?term=delete&page=1&position=1}
+\\
+Bartender: Freepik \url{https://www.flaticon.com/free-icon/bartender_2285984?term=bartender&page=1&position=7}
+\\
+Catering waitress: Eucalyp \url{https://www.flaticon.com/free-icon/catering_1876906?term=restaurant%20waitress&page=1&position=3}
+\\
+Plus: Smashicons \url{https://www.flaticon.com/free-icon/plus_149145?term=plus&page=1&position=5}
+\\
+Person icon: Gregor Cresnar \url{https://www.flaticon.com/free-icon/avatar_126486}
+\\
+close icon: Chanut \url{https://www.flaticon.com/free-icon/close_151882?term=close&page=1&position=1}
+\\
+Settings icon: Freepik \url{https://www.flaticon.com/free-icon/settings_2099058?term=options%20gear&page=1&position=6}
+
+\subsection*{3D assets}
+
+Supercyan \url{https://assetstore.unity.com/packages/3d/characters/humanoids/character-pack-free-sample-79870}
+\newpage
+
+\subsection*{Materials}
+
+Casual2D \url{https://assetstore.unity.com/packages/2d/textures-materials/wood/wooden-floor-materials-150564}
+\\
+Casual2D \url{https://assetstore.unity.com/packages/2d/textures-materials/floors/pbr-ground-materials-1-dir\\t-grass-85402}
+\\
+Casual2D \url{https://assetstore.unity.com/packages/2d/textures-materials/floors/easy-grass-substance-82272}
+\\
+Fridge, Stove, Kitchen sink, Kitchen cabinet \url{https://assetstore.unity.com/packages/3d/props/furniture/realistic-furniture-and-interior-props-pack-120379}
+
+\subsection*{Music}
+
+Cash Register \url{https://www.findsounds.com/ISAPI/search.dll?keywords=cash+register}
+\\
+Tyler Cunningham \url{https://assetstore.unity.com/publishers/31102}
+
+%\todo[inline, color=green!40]{This is an inline comment.}
+
+%\bibliographystyle{alpha}
+%\bibliography{sample}
+
+\end{document}

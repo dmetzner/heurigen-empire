@@ -1,0 +1,158 @@
+\documentclass[a4paper]{article}
+
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage[utf8x]{inputenc}
+\usepackage[T1]{fontenc}
+
+%% Sets page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+%% Useful packages
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+\providecommand{\keywords}[1]{\textbf{\textit{Tags:}} #1}
+\providecommand{\talkurl}[1]{\textbf{\textit{Url:}} #1}
+\providecommand{\track}[1]{\textbf{\textit{Track:}} #1}
+\providecommand{\speaker}[1]{\textbf{\textit{Speakers:}} #1}
+
+\setlength{\parindent}{0pt}
+
+
+
+\title{Alexa, give your game a voice \\by Cami Williams, Paul Larpenteur and Chris Morrow}
+\author{Author: Metzner Daniel}
+
+\begin{document}
+\maketitle
+
+\begin{keywords} GDC 2019, Alexa Games, Programming, VUI, Amazon, Gaming, Voice \end{keywords}
+
+\begin{track} GDC San Francisco 2019 - Programming  \end{track}
+
+\begin{talkurl}  \url{https://www.gdcvault.com/play/1026117/-Alexa-Give-Your-Game} \end{talkurl}
+
+\begin{speaker} Cami Williams \phantom{s} | Sr. Evangelist Alexa,\\ \phantom{mmmmmio} Paul Larpenteur | Sr. SDE Alexa Games,\\ \phantom{mmmimmo} Chris Morrow \phantom{mi}| Sr.Product Manager, Alexa Games \end{speaker}
+
+
+\begin{abstract}
+"Voice fits into the gaming industry in many facets. It is both the oldest and newest form of gaming. Whether you are yelling at your screen in excitement, or talking to your fellow players over chat, your voice plays a role in your gameplay more than you may think. While communication with a game has existed since the beginning, we are still exploring what it means to create innovative voice gaming experiences.", Camy Williams
+\end{abstract}
+
+\section{Summary of Talk}
+
+The talk focused on how developers can leverage the Alexa Skills Kit to give their games a voice. The speakers gave a rough overview of the different voice game categories, available tools, showed best practices, and presented successful voice games. Voice-controlled games are still very new and bring up many new challenges. Therefore, the speakers reminded developers that it is even more important to listen to customer feedback. The speakers also motivated developers to think outside the norm while they philosophized about the future of voice in games. 
+
+\subsection{Motivation}
+Voice games are an experience for a whole new audience. From players that never before played any game up to even visually impaired people, they can now all play games with ease. The voice can be the bridge between analog and digital gaming. For examples it gives board and tabletop gaming companies access to a new audience and immediate player insights. Alexa also connects players locally and globally. From turn-based games with your friends and family up to casual solo games, everything is possible. Many existing games would also profit from voice-controlled actions. In Builder games, one could easily tell his workers what to do without the need to stare at a display. All one must do, is to talk to Alexa while for example cleaning the house. Or image a player with a fancy skin running past you. All you now want is to own this skin. What about just telling Alexa you want that skin without the need to open multiple transaction menus. Just a natural way of expression. Wouldn't that be nice? The future of voice-based games is open for imagining.
+
+
+\subsection{Voice Game Categories}
+
+
+\textbf{Standalone Voice-First Games} are not explicitly developed for specific hardware. They can be played on Alexa enabled devices with screens or even on headless devices (devices that are just the speaker). Very popular examples would be "Jeopardy" and "Yes Sire" which are fully immersive and have been positively reviewed by thousands of customers. \\
+
+Another category of games is \textbf{companion games}, like they exist for "Call of Duty" or "Destiny 2". These are games that are paired and interact with another game. They sort of act like a DLC or extension pack to the original games. For example, such games allow the users to dive even deeper into their virtual worlds by simple checking their game stats, or playing some side quests, while they are on the road.\\
+
+Finally, there are \textbf{integrated games}. Being a voice game does not mean that audio is the only way of interaction between those games and their users. They also use additional mediums to interact with the user, like for example buttons. Alexa can either be a player or a game master to keep track of stats and facts about the world. Examples for this category are "Button Bandit", or "When In Rome".
+
+\subsection{Amazon Game Tech}
+\textbf{Amazon Game Tech} brings together solutions for every stage of a game's life cycle, including Backend Services, Analytics, Developer Tools, and Business Success.\\
+\textbf{Alexa Games} especially focuses on voice-first gaming and is providing tools for developers from all around the world. At Alexa Games they work on the Amazon Developer tools, the Alexa Skills Kit SDK and provide developers with Live Coding Sessions and also Developer Rewards. All named tools are free to use and the developers take away 70\% of the revenue while Amazon will keep around 30\%.
+Developers can earn money via "One Time Purchases", "Subscriptions", and "In-Skill Consumables" in their Skills.
+
+\subsection{Why Voice Gaming is different}
+Voice game development is different than regular software development but intuitive. 
+When there is no visual interface answer recognition is very important. Also, to enhance the player experience game mechanics need to be simplified to the absolute limit. In some cases it may be useful, especially for new players, to provide users with instruction cards. Else it can be quite hard to remember all controls at all times. \\ Another important aspect is the sound. Never before it was more important to focus on tonality of different voices to get emotions into the game. A perfect example of how to combine these best practices was presented by Ortiz who talked about their newly developed game "St. Noire". Nevertheless, voice-controlled games are still quite new on the market and developing them will be trial and error even.
+
+
+\section{Overview and Relevance}
+"Speech recognition technology is something that has been dreamt about and worked on for decades.", \cite{Speech Recognition Technology Overview} 
+"The steadily growing speech technology industry has indeed found a comfortable home in, well, our homes, phones and even cars."  \cite{The Rise of Speech Technology in Gaming}\\
+
+Now that the technology is able to reach millions of people, the next logical step is to provide customers with applications or so-called Skills for every niche.
+Amazon provides multiple tools that aim to support developers all around the globe to create innovative Skills.
+
+\subsection{Statistics}
+Compared to the start of Alexa Skills in 2016 (around 100 Skills) up to right now (End of 2019) there are already more than 100 thousand unique skills available \cite{Alexa Statisitcs}. And even though the rate of new skills has slowed, Alexa skill counts continue to grow globally. However, not all countries have access to all skills \cite{ Alexa Skills Growth}.
+
+\subsection{What's next?}
+In the next section, you can find a list of further readings. They contain detailed information on tools and how to build Alexa skills, how voice recognition works and of course some of the mentioned games to try out.\\
+
+\textbf{“Voice has always been in the game, what happens next is up to you.”}, Chris Morrow
+
+%Research on the topic of the talk; overall overview and the relevance of the technologies/techniques; give a short overview on the state of the art of the topic, %reference further readings and current developments. 
+%Provide a list of further readings, links (websites, papers, talks, articles,...) in the bibliography  
+
+\renewcommand{\refname}{\section{References and Further Sources}}
+\begin{thebibliography}{50}
+  
+    \bibitem{first}
+    How to Build Your First Alexa Skill: 5 Steps to Get Started\\
+    https://developer.amazon.com/blogs/alexa/post/a1080dd9-2a28-46b8-8fce-1dfd556b50ff/how-to-build-your-first-alexa-skill-5-steps-to-get-started
+    
+    \bibitem{Speech Recognition Technology Overview}
+    Speech Recognition Technology Overview\\
+    https://www.globalme.net/blog/the-present-future-of-speech-recognition
+    
+    \bibitem{The Rise of Speech Technology in Gaming}
+    The Rise of Speech Technology in Gaming,\\
+    https://www.globalme.net/blog/voice-controlled-games
+    
+    \bibitem{Alexa Statisitcs}
+    Alexa Statisitcs 2016-2019\\
+    https://voicebot.ai/2019/10/01/amazon-alexa-has-100k-skills-but-momentum-slows-globally-here-is-the-breakdown-by-country/
+
+    \bibitem{Alexa Skills Growth}
+    Alexa Skills Growth 2019\\
+    https://www.statista.com/statistics/912856/amazon-alexa-skills-growth/
+    
+    \bibitem{how}
+    How voice recognition works\\
+    https://www.totalvoicetech.com/how-voice-recognition-technology-works/
+    
+    \bibitem{how2}
+    Automatic speech recognition- an approach for designing inclusive games\\
+    https://link.springer.com/article/10.1007/s11042-011-0918-7
+    
+    \bibitem{how3}
+    Designing Voice User Interfaces\\
+    https://medium.muz.li/voice-user-interfaces-vui-the-ultimate-designers-guide-8756cb2578a1
+  
+    \bibitem{alexaSkillsKit}
+    Amazon Alexa Skills Kit,\\
+    https://developer.amazon.com/en-US/alexa/alexa-skills-kit
+  
+    \bibitem{alexaDevTools}
+    Amazon Developer Tools,\\
+    https://aws.amazon.com/products/developer-tools/
+  
+    \bibitem{alexaTwitch}
+    Amazon Alexa Live Coding Sessions,\\
+    https://www.twitch.tv/amazonalexa
+  
+    \bibitem{alexaRewards}
+    Amazon Alexa Developer Rewards,\\
+    https://developer.amazon.com/en-US/alexa/alexa-skills-kit/learn/build-a-business/rewards
+  
+    \bibitem{gamesExamples}
+    The best voice Controlled Games,\\
+    https://www.voicesummit.ai/blog/6-voice-controlled-games-that-prove-voice-belongs-in-gaming
+  
+    \bibitem{g1}
+    Try out some games! like Jeopardy!, Call of Duty, Button Bandit, St.Noire ... on Alexa\\
+    https://www.amazon.com/Sony-Pictures-Television-Jeopardy/dp/B019G0M2WS\\
+    https://www.amazon.com/Volley-Inc-Yes-Sire/dp/B071ZR5HKR\\
+    https://www.amazon.de/Amazon-Bandit-Buttons/dp/B079TJGP8D\\
+    https://www.amazon.com/Sensible-Object-Ltd-When-Rome/dp/B07D7GC66N\\
+    https://www.callofduty.com/wwii/alexa\\
+    https://www.amazon.com/Bungie-Destiny-2-Ghost/dp/B077HD31C4\\
+    https://www.st-noire.com/
+  
+
+\end{thebibliography}
+
+\end{document}
